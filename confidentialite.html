@@ -6,124 +6,163 @@
   <title>DopaBreak – Politique de confidentialité</title>
   <meta name="description" content="Quelles données DopaBreak traite, pourquoi, combien de temps, et tes droits.">
   <style>
-    :root { --bg: #f4faf7; --card: #ffffff; --text: #12302a; --muted: #4f6b63; --accent: #0e8c67; --line: #d7ebe2; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #10241f; --card: #16332b; --text: #e8f3ef; --muted: #a8c2ba; --accent: #17b788; --line: #24493e; }
+    /* Document blanc et sobre (demande de Paul, 2026-11-29) : texte sombre, filets gris,
+       une seule couleur d'accent pour les liens. Volontairement sans mode sombre : c'est
+       un document juridique, lu comme une page imprimée. */
+    :root {
+      --text: #1f2328; --muted: #5b616b; --line: #e3e5e8; --soft: #f6f7f9;
+      --accent: #2b3a8f; --max: 760px;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    main { max-width: 720px; margin: 0 auto; padding: 32px 16px 48px; }
-    h1 { font-size: 1.6rem; margin: 0 0 4px; }
-    h2 { font-size: 1.15rem; margin: 32px 0 8px; }
-    h3 { font-size: 1rem; margin: 18px 0 4px; }
-    .sub { color: var(--muted); margin: 0 0 20px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; margin: 12px 0; }
-    .card p:first-child, .card h3:first-child { margin-top: 0; }
-    .card p:last-child { margin-bottom: 0; }
-    ul { padding-left: 1.3em; margin: 6px 0; }
-    li { margin: 4px 0; }
-    a { color: var(--accent); }
-    .meta { color: var(--muted); font-size: .92rem; }
-    nav a { margin-right: 14px; }
-    hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
-    small { color: var(--muted); }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: #ffffff; color: var(--text);
+      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    header { border-bottom: 1px solid var(--line); }
+    .bar {
+      max-width: var(--max); margin: 0 auto; padding: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { font-weight: 700; letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
+    .bar nav a { color: var(--muted); text-decoration: none; font-size: .92rem; margin-left: 16px; }
+    .bar nav a:hover { color: var(--accent); }
+    main { max-width: var(--max); margin: 0 auto; padding: 40px 16px 64px; }
+    h1 { font-size: 2rem; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 8px; }
+    h2 {
+      font-size: 1.2rem; letter-spacing: -0.01em; margin: 44px 0 12px; padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    h3 { font-size: 1rem; margin: 24px 0 8px; }
+    p { margin: 10px 0; }
+    .meta { color: var(--muted); font-size: .95rem; margin: 0 0 28px; }
+    .summary { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; }
+    .summary p { margin: 0; }
+    .toc { margin: 28px 0 0; padding: 0; list-style: none; columns: 2; column-gap: 32px; font-size: .95rem; }
+    .toc li { margin: 4px 0; break-inside: avoid; }
+    ul { padding-left: 1.25em; margin: 8px 0; }
+    li { margin: 5px 0; }
+    a { color: var(--accent); text-underline-offset: 2px; }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-size: .96rem; }
+    th, td { text-align: left; vertical-align: top; padding: 9px 0; border-bottom: 1px solid var(--line); }
+    th { width: 9.5em; padding-right: 16px; color: var(--muted); font-weight: 600; }
+    tr:last-child th, tr:last-child td { border-bottom: 0; }
+    .perm { margin: 14px 0; }
+    .perm strong { display: block; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    footer div { max-width: var(--max); margin: 0 auto; padding: 20px 16px 32px; }
+    @media (max-width: 560px) {
+      h1 { font-size: 1.6rem; }
+      .toc { columns: 1; }
+      th { width: 7em; }
+      .bar nav a { margin-left: 12px; }
+    }
   </style>
 </head>
 <body>
-<main>
-  <nav class="meta"><a href="./">Accueil</a><a href="#en" lang="en">English</a></nav>
-  <h1>Politique de confidentialité</h1>
-  <p class="sub">DopaBreak, application Android de bien-être numérique. Dernière mise à jour : 11 novembre 2026.</p>
+<header>
+  <div class="bar">
+    <a class="brand" href="./">DopaBreak</a>
+    <nav><a href="suppression-compte.html">Supprimer son compte</a><a href="#en" lang="en">English</a></nav>
+  </div>
+</header>
 
-  <div class="card">
-    <p><strong>En bref.</strong> Le détail de ton usage (quelle app, à quelle heure, combien de temps) reste sur ton
-      téléphone. Si tu crées un compte, nous gardons un résumé par jour et une sauvegarde de tes réglages, pour que tu
-      les retrouves sur un autre téléphone. Pas de publicité, pas de revente, pas de pistage.</p>
+<main>
+  <h1>Politique de confidentialité</h1>
+  <p class="meta">DopaBreak, application Android de bien-être numérique · Dernière mise à jour : 29 novembre 2026</p>
+
+  <div class="summary">
+    <p><strong>En bref.</strong> Le détail de ton usage (quelle app, à quelle heure, combien de temps, combien de
+      vidéos) reste sur ton téléphone. Si tu crées un compte, nous gardons un résumé par jour et une sauvegarde de tes
+      réglages, pour que tu les retrouves sur un autre téléphone. Pas de publicité, pas de revente, pas de pistage.</p>
   </div>
 
-  <h2>Qui est responsable de tes données</h2>
-  <p>Paul Lerouge, éditeur de DopaBreak. Contact pour toute question ou demande :
+  <ul class="toc">
+    <li><a href="#responsable">1. Responsable</a></li>
+    <li><a href="#telephone">2. Ce qui reste sur ton téléphone</a></li>
+    <li><a href="#serveurs">3. Ce que nous gardons</a></li>
+    <li><a href="#acces">4. Qui y a accès</a></li>
+    <li><a href="#autorisations">5. Les autorisations Android</a></li>
+    <li><a href="#securite">6. Sécurité</a></li>
+    <li><a href="#droits">7. Tes droits</a></li>
+    <li><a href="#age">8. Âge minimum</a></li>
+    <li><a href="#changements">9. Changements</a></li>
+  </ul>
+
+  <h2 id="responsable">1. Responsable</h2>
+  <p>Paul Lerouge, éditeur de DopaBreak. Pour toute question ou demande :
     <a href="mailto:dopabreak.support@gmail.com">dopabreak.support@gmail.com</a>.</p>
 
-  <h2>Ce qui reste sur ton téléphone</h2>
+  <h2 id="telephone">2. Ce qui reste sur ton téléphone</h2>
   <p>Ces données sont traitées uniquement sur ton appareil. Elles ne nous sont jamais envoyées :</p>
   <ul>
-    <li>le temps passé sur chaque application, jour par jour, et les heures d'utilisation, lus grâce à l'autorisation
-      Android « accès aux données d'utilisation » ;</li>
-    <li>ton historique de scores, tes séries, et le détail qui sert à recalculer ton score.</li>
+    <li>le temps passé sur chaque application, jour par jour, et les heures d'utilisation ;</li>
+    <li>ton historique de scores, tes séries, et le détail qui sert à recalculer ton score ;</li>
+    <li>si tu bloques le scroll : le temps passé dans chaque partie d'Instagram, TikTok, YouTube, Snapchat et X
+      (Reels, Shorts, fil…) et le nombre de vidéos que tu y fais défiler, jour par jour ;</li>
+    <li>si tu bloques des notifications : le nombre de notifications retirées par application, pour le résumé
+      que tu peux demander.</li>
   </ul>
   <p>Tu peux tout effacer dans <em>réglages → gérer mes données</em>, ou en désinstallant l'app.</p>
 
-  <h2>Ce que nous gardons, pourquoi, et combien de temps</h2>
+  <h2 id="serveurs">3. Ce que nous gardons, pourquoi, et combien de temps</h2>
 
-  <div class="card">
-    <h3>1. Ton compte (seulement si tu te connectes avec Google)</h3>
-    <ul>
-      <li><strong>Données :</strong> adresse e-mail, nom et photo de profil Google, identifiant Google ; ton pseudo,
-        ta série en cours et ton record.</li>
-      <li><strong>Pourquoi :</strong> te fournir un compte et retrouver ton historique sur un autre téléphone.</li>
-      <li><strong>Base légale :</strong> l'exécution du service que tu demandes en créant un compte.</li>
-      <li><strong>Durée :</strong> jusqu'à la suppression de ton compte.</li>
-    </ul>
-  </div>
+  <h3>3.1 Ton compte (seulement si tu te connectes avec Google)</h3>
+  <table>
+    <tr><th>Données</th><td>Adresse e-mail, nom et photo de profil Google, identifiant Google ; ton pseudo, ta série
+      en cours et ton record.</td></tr>
+    <tr><th>Pourquoi</th><td>Te fournir un compte et retrouver ton historique sur un autre téléphone.</td></tr>
+    <tr><th>Base légale</th><td>L'exécution du service que tu demandes en créant un compte.</td></tr>
+    <tr><th>Durée</th><td>Jusqu'à la suppression de ton compte.</td></tr>
+  </table>
 
-  <div class="card">
-    <h3>2. Un résumé par jour (si tu es connecté)</h3>
-    <ul>
-      <li><strong>Données :</strong> la date, ton temps d'écran total ce jour-là (toutes apps confondues), ton score du
-        soir, si tes limites ont été respectées, et si la journée compte pour ton record.</li>
-      <li><strong>Pourquoi :</strong> garder ton historique et le retrouver sur un autre téléphone.</li>
-      <li><strong>Base légale :</strong> l'exécution du service.</li>
-      <li><strong>Durée :</strong> jusqu'à la suppression de ton compte, ou jusqu'à ce que tu effaces ton historique
-        dans l'app.</li>
-    </ul>
-  </div>
+  <h3>3.2 Un résumé par jour (si tu es connecté)</h3>
+  <table>
+    <tr><th>Données</th><td>La date, ton temps d'écran total ce jour-là (toutes apps confondues), ton score du soir,
+      si tes limites ont été respectées, et si la journée compte pour ton record.</td></tr>
+    <tr><th>Pourquoi</th><td>Garder ton historique et le retrouver sur un autre téléphone.</td></tr>
+    <tr><th>Base légale</th><td>L'exécution du service.</td></tr>
+    <tr><th>Durée</th><td>Jusqu'à la suppression de ton compte, ou jusqu'à ce que tu effaces ton historique dans
+      l'app.</td></tr>
+  </table>
 
-  <div class="card">
-    <h3>3. La sauvegarde de tes réglages (si tu es connecté)</h3>
-    <ul>
-      <li><strong>Données :</strong> tes règles de blocage (avec les applications qu'elles concernent), les notes que tu
-        donnes aux applications, la liste des applications prises en compte dans ton score.</li>
-      <li><strong>Pourquoi :</strong> retrouver tes réglages sur un nouveau téléphone.</li>
-      <li><strong>Base légale :</strong> l'exécution du service.</li>
-      <li><strong>Durée :</strong> jusqu'à la suppression de ton compte, ou jusqu'à « tout effacer » dans l'app.</li>
-    </ul>
-  </div>
+  <h3>3.3 La sauvegarde de tes réglages (si tu es connecté)</h3>
+  <table>
+    <tr><th>Données</th><td>Tes règles de blocage (avec les applications qu'elles concernent), les notes que tu donnes
+      aux applications, la liste des applications prises en compte dans ton score.</td></tr>
+    <tr><th>Pourquoi</th><td>Retrouver tes réglages sur un nouveau téléphone.</td></tr>
+    <tr><th>Base légale</th><td>L'exécution du service.</td></tr>
+    <tr><th>Durée</th><td>Jusqu'à la suppression de ton compte, ou jusqu'à « tout effacer » dans l'app.</td></tr>
+  </table>
 
-  <div class="card">
-    <h3>4. Tes notes d'applications partagées (seulement si tu l'acceptes)</h3>
-    <ul>
-      <li><strong>Données :</strong> l'identifiant de l'application, la note que tu lui donnes, la note proposée par
-        DopaBreak, la version de l'app, et un numéro tiré au hasard sur ton téléphone. Ni ton compte, ni ton e-mail, ni
-        ton temps d'utilisation.</li>
-      <li><strong>Pourquoi :</strong> vérifier et améliorer les notes que DopaBreak propose.</li>
-      <li><strong>Base légale :</strong> ton consentement, demandé une fois dans l'app. Tu peux le retirer à tout
-        moment dans <em>réglages → partager mes notes</em> ; plus rien n'est alors envoyé.</li>
-      <li><strong>Durée :</strong> conservées tant qu'elles servent à améliorer les notes. Elles ne sont reliées à
-        aucun compte : nous ne pouvons pas savoir qu'elles viennent de toi.</li>
-    </ul>
-  </div>
+  <h3>3.4 Tes notes d'applications partagées (seulement si tu l'acceptes)</h3>
+  <table>
+    <tr><th>Données</th><td>L'identifiant de l'application, la note que tu lui donnes, la note proposée par DopaBreak,
+      la version de l'app, et un numéro tiré au hasard sur ton téléphone. Ni ton compte, ni ton e-mail, ni ton temps
+      d'utilisation.</td></tr>
+    <tr><th>Pourquoi</th><td>Vérifier et améliorer les notes que DopaBreak propose.</td></tr>
+    <tr><th>Base légale</th><td>Ton consentement, demandé une fois dans l'app. Tu peux le retirer à tout moment dans
+      <em>réglages → partager mes notes</em> ; plus rien n'est alors envoyé.</td></tr>
+    <tr><th>Durée</th><td>Tant qu'elles servent à améliorer les notes. Elles ne sont reliées à aucun compte : nous ne
+      pouvons pas savoir qu'elles viennent de toi.</td></tr>
+  </table>
 
-  <div class="card">
-    <h3>5. Tes retours (« donner mon avis »)</h3>
-    <ul>
-      <li><strong>Données :</strong> ce que tu écris et les choix du formulaire (écran, type, importance), la version de
-        l'app, le modèle de ton téléphone, la version d'Android et la langue ; ton compte si tu es connecté.</li>
-      <li><strong>Pourquoi :</strong> corriger les bugs et améliorer l'app.</li>
-      <li><strong>Base légale :</strong> notre intérêt légitime à améliorer l'app, à partir d'un message que tu
-        choisis d'envoyer.</li>
-      <li><strong>Durée :</strong> 2 ans, puis suppression automatique. Si tu supprimes ton compte avant, le retour
-        est gardé mais n'est plus relié à toi.</li>
-    </ul>
-  </div>
+  <h3>3.5 Tes retours (« donner mon avis »)</h3>
+  <table>
+    <tr><th>Données</th><td>Ce que tu écris et les choix du formulaire (écran, type, importance), la version de l'app,
+      le modèle de ton téléphone, la version d'Android et la langue ; ton compte si tu es connecté.</td></tr>
+    <tr><th>Pourquoi</th><td>Corriger les bugs et améliorer l'app.</td></tr>
+    <tr><th>Base légale</th><td>Notre intérêt légitime à améliorer l'app, à partir d'un message que tu choisis
+      d'envoyer.</td></tr>
+    <tr><th>Durée</th><td>2 ans, puis suppression automatique. Si tu supprimes ton compte avant, le retour est gardé
+      mais n'est plus relié à toi.</td></tr>
+  </table>
 
-  <div class="card">
-    <h3>6. Les journaux techniques</h3>
-    <p>Notre hébergeur enregistre, pour la sécurité et le bon fonctionnement du service, des journaux techniques des
-      connexions (dont l'adresse IP). Ils sont conservés quelques jours au plus.</p>
-  </div>
+  <h3>3.6 Les journaux techniques</h3>
+  <p>Notre hébergeur enregistre, pour la sécurité et le bon fonctionnement du service, des journaux techniques des
+    connexions (dont l'adresse IP). Ils sont conservés quelques jours au plus.</p>
 
-  <h2>Qui y a accès</h2>
+  <h2 id="acces">4. Qui y a accès</h2>
   <p>Personne d'autre que nous. Nous ne vendons ni ne louons aucune donnée, et l'app ne contient ni publicité ni outil
     de pistage. Nous faisons appel à ces prestataires, qui traitent les données pour notre compte :</p>
   <ul>
@@ -133,21 +172,34 @@
       traiter certaines données aux États-Unis, dans le cadre du Data Privacy Framework UE–États-Unis.</li>
   </ul>
 
-  <h2>Les autorisations Android</h2>
-  <ul>
-    <li><strong>Accès aux données d'utilisation</strong> : mesurer le temps passé sur chaque app, sur le téléphone.</li>
-    <li><strong>Affichage par-dessus les autres apps</strong> : afficher l'écran de blocage.</li>
-    <li><strong>Fonctionnement en arrière-plan</strong> : faire respecter tes règles quand l'app est fermée.</li>
-    <li><strong>Paramètres système (facultatif)</strong> : passer l'écran en noir et blanc si tu l'actives.</li>
-  </ul>
-  <p>DopaBreak ne lit jamais le contenu de tes messages, tes photos, ta navigation, tes notifications ni ta position.</p>
+  <h2 id="autorisations">5. Les autorisations Android</h2>
+  <p>Chaque autorisation est demandée séparément, avec une explication, et seulement quand une fonction en a
+    besoin.</p>
+  <div class="perm"><strong>Accès aux données d'utilisation</strong>
+    Savoir quelle application est ouverte, et combien de temps, pour calculer ton temps d'écran et ton score.</div>
+  <div class="perm"><strong>Affichage par-dessus les autres apps</strong>
+    Afficher l'écran de blocage par-dessus une application.</div>
+  <div class="perm"><strong>Fonctionnement en arrière-plan et service au premier plan</strong>
+    Faire respecter tes règles quand DopaBreak est fermé.</div>
+  <div class="perm"><strong>Service d'accessibilité (seulement si tu bloques le scroll)</strong>
+    Reconnaître, dans Instagram, TikTok, YouTube, Snapchat et X uniquement, quelle partie de l'app est à l'écran
+    (Reels, Shorts, fil…), pour la bloquer et compter les vidéos que tu fais défiler. Il ne lit que des repères de
+    l'écran (identifiants des éléments, noms des onglets). Pour savoir qu'une vidéo a changé, il compare un repère à
+    celui d'avant (sur Snapchat, le texte sous la vidéo), sans le garder. Il ne lit pas tes messages et n'agit pas
+    dans les autres applications. Seuls des compteurs (temps, nombre de vidéos) sont gardés, sur ton téléphone, et rien
+    n'est envoyé.</div>
+  <div class="perm"><strong>Accès aux notifications (seulement si tu bloques des notifications)</strong>
+    Retirer les notifications d'une application pendant un créneau bloqué, et les compter pour le résumé. DopaBreak
+    regarde seulement quelle application a envoyé la notification, jamais son contenu.</div>
+  <p>DopaBreak ne lit jamais le contenu de tes messages, tes photos, ta navigation, le texte de tes notifications ni
+    ta position.</p>
 
-  <h2>Sécurité</h2>
+  <h2 id="securite">6. Sécurité</h2>
   <p>Les échanges avec nos serveurs sont chiffrés (HTTPS). Ta session est stockée chiffrée sur ton téléphone. Dans la
     base, chaque compte ne peut lire que ses propres données ; les retours et les notes partagées ne peuvent pas être
     relus depuis l'app.</p>
 
-  <h2>Tes droits</h2>
+  <h2 id="droits">7. Tes droits</h2>
   <p>Tu peux à tout moment demander à <strong>accéder</strong> à tes données, les <strong>rectifier</strong>, les
     <strong>effacer</strong>, en <strong>limiter</strong> l'utilisation, t'y <strong>opposer</strong>, les
     <strong>récupérer</strong> dans un format lisible (portabilité), et <strong>retirer ton consentement</strong>.</p>
@@ -161,57 +213,74 @@
   <p>Si tu estimes que tes droits ne sont pas respectés, tu peux adresser une réclamation à la CNIL
     (<a href="https://www.cnil.fr">www.cnil.fr</a>).</p>
 
-  <h2>Âge minimum</h2>
+  <h2 id="age">8. Âge minimum</h2>
   <p>DopaBreak s'adresse aux personnes de 15 ans et plus. En dessous, l'accord d'un parent est nécessaire pour créer un
     compte ou partager ses notes.</p>
 
-  <h2>Changements</h2>
+  <h2 id="changements">9. Changements</h2>
   <p>Si cette politique change, la date en haut de page est mise à jour, et l'app te prévient en cas de changement
     important.</p>
 
-  <hr>
-
   <section id="en" lang="en">
-    <h1>Privacy policy (English)</h1>
-    <p class="sub">DopaBreak, a digital wellbeing app for Android. Last updated: November 11, 2026.</p>
-    <div class="card">
-      <p><strong>Controller:</strong> Paul Lerouge, publisher of DopaBreak —
-        <a href="mailto:dopabreak.support@gmail.com">dopabreak.support@gmail.com</a>.</p>
-      <p><strong>On your phone only:</strong> per-app screen time and usage times (read through Android's usage access
-        permission), your score history and streaks. Never sent to us.</p>
-    </div>
-    <div class="card">
-      <p><strong>What we keep, why, and for how long:</strong></p>
-      <ul>
-        <li><strong>Account</strong> (Google sign-in only): email, Google name and picture, Google ID, nickname, streak and
-          record. To provide your account. Kept until you delete your account.</li>
-        <li><strong>Daily summary</strong> (signed in): date, total screen time, evening score, limits respected, whether the
-          day counts for your record. To keep your history across phones. Until account deletion or history erasure.</li>
-        <li><strong>Settings backup</strong> (signed in): blocking rules (including the apps they cover), app scores you
-          give, the apps counted in your score. To restore them on a new phone. Until account deletion or “erase
-          everything”.</li>
-        <li><strong>Shared app scores</strong> (only with your consent, revocable in settings): app ID, your score,
-          DopaBreak's score, app version and a random number generated on your phone. Not linked to any account.
-          Kept as long as useful to improve the scores.</li>
-        <li><strong>Feedback</strong> you send: your text and choices, app version, phone model, Android version,
-          language, and your account if signed in. Legitimate interest in improving the app. Deleted after 2 years
-          (anonymised if you delete your account earlier).</li>
-        <li><strong>Technical logs</strong> kept by our host for security, including IP addresses: a few days at most.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <p><strong>Processors:</strong> Supabase (database, servers in Frankfurt, Germany, EU) and Google (sign-in and
-        support email; may process data in the US under the EU–US Data Privacy Framework). No ads, no tracking, no
-        sale of data.</p>
-      <p><strong>Your rights:</strong> access, rectification, erasure, restriction, objection, portability and withdrawal
-        of consent — in the app (settings) or by email; we answer within one month. Delete your account without the app:
-        <a href="suppression-compte.html">this page</a>. You may lodge a complaint with your data protection authority
-        (in France, the CNIL: <a href="https://www.cnil.fr">www.cnil.fr</a>).</p>
-      <p><strong>Minimum age:</strong> 15, or with a parent's consent.</p>
-    </div>
-  </section>
+    <h2>Privacy policy (English)</h2>
+    <p class="meta">DopaBreak, a digital wellbeing app for Android · Last updated: November 29, 2026</p>
+    <p><strong>Controller:</strong> Paul Lerouge, publisher of DopaBreak —
+      <a href="mailto:dopabreak.support@gmail.com">dopabreak.support@gmail.com</a>.</p>
+    <p><strong>On your phone only, never sent to us:</strong> per-app screen time and usage times, your score history
+      and streaks; if you block scrolling, time spent in each part of Instagram, TikTok, YouTube, Snapchat and X
+      (Reels, Shorts, feed…) and the number of videos scrolled per day; if you block notifications, how many were
+      removed per app, for the optional summary.</p>
 
-  <p><small>DopaBreak · <a href="mailto:dopabreak.support@gmail.com">dopabreak.support@gmail.com</a></small></p>
+    <h3>What we keep, why, and for how long</h3>
+    <ul>
+      <li><strong>Account</strong> (Google sign-in only): email, Google name and picture, Google ID, nickname, streak and
+        record. To provide your account. Kept until you delete your account.</li>
+      <li><strong>Daily summary</strong> (signed in): date, total screen time, evening score, limits respected, whether
+        the day counts for your record. To keep your history across phones. Until account deletion or history
+        erasure.</li>
+      <li><strong>Settings backup</strong> (signed in): blocking rules (including the apps they cover), app scores you
+        give, the apps counted in your score. To restore them on a new phone. Until account deletion or “erase
+        everything”.</li>
+      <li><strong>Shared app scores</strong> (only with your consent, revocable in settings): app ID, your score,
+        DopaBreak's score, app version and a random number generated on your phone. Not linked to any account. Kept as
+        long as useful to improve the scores.</li>
+      <li><strong>Feedback</strong> you send: your text and choices, app version, phone model, Android version,
+        language, and your account if signed in. Legitimate interest in improving the app. Deleted after 2 years
+        (anonymised if you delete your account earlier).</li>
+      <li><strong>Technical logs</strong> kept by our host for security, including IP addresses: a few days at
+        most.</li>
+    </ul>
+
+    <h3>Android permissions</h3>
+    <ul>
+      <li><strong>Usage access:</strong> which app is open and for how long, for your screen time and score.</li>
+      <li><strong>Display over other apps</strong> and <strong>background / foreground service:</strong> show the
+        blocking screen and enforce your rules while DopaBreak is closed.</li>
+      <li><strong>Accessibility service</strong> (only if you block scrolling): recognises which part of Instagram,
+        TikTok, YouTube, Snapchat or X is on screen, in those apps only, to block it and count videos. It reads screen
+        landmarks (element IDs, tab names) and, to detect a new video, compares one landmark with the previous one (on
+        Snapchat, the text under the video) without keeping it. It does not read your messages. Only counters stay on
+        your phone; nothing is sent.</li>
+      <li><strong>Notification access</strong> (only if you block notifications): removes an app's notifications
+        during a blocked slot and counts them for the summary. Only the sending app is looked at, never the
+        content.</li>
+    </ul>
+    <p>DopaBreak never reads your messages, photos, browsing, the text of your notifications or your location.</p>
+
+    <h3>Processors, rights, age</h3>
+    <p><strong>Processors:</strong> Supabase (database, servers in Frankfurt, Germany, EU) and Google (sign-in and
+      support email; may process data in the US under the EU–US Data Privacy Framework). No ads, no tracking, no sale
+      of data.</p>
+    <p><strong>Your rights:</strong> access, rectification, erasure, restriction, objection, portability and withdrawal
+      of consent — in the app (settings) or by email; we answer within one month. Delete your account without the app:
+      <a href="suppression-compte.html">this page</a>. You may lodge a complaint with your data protection authority
+      (in France, the CNIL: <a href="https://www.cnil.fr">www.cnil.fr</a>).</p>
+    <p><strong>Minimum age:</strong> 15, or with a parent's consent.</p>
+  </section>
 </main>
+
+<footer>
+  <div>DopaBreak · Paul Lerouge · <a href="mailto:dopabreak.support@gmail.com">dopabreak.support@gmail.com</a> · <a href="mentions-legales.html">Mentions légales</a></div>
+</footer>
 </body>
 </html>

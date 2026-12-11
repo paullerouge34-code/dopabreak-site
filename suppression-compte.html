@@ -6,83 +6,115 @@
   <title>DopaBreak – Supprimer son compte</title>
   <meta name="description" content="Comment supprimer ton compte DopaBreak et les données qui y sont liées.">
   <style>
-    :root { --bg: #f4faf7; --card: #ffffff; --text: #12302a; --muted: #4f6b63; --accent: #0e8c67; --line: #d7ebe2; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #10241f; --card: #16332b; --text: #e8f3ef; --muted: #a8c2ba; --accent: #17b788; --line: #24493e; }
+    /* Même document blanc que confidentialite.html. */
+    :root {
+      --text: #1f2328; --muted: #5b616b; --line: #e3e5e8; --soft: #f6f7f9;
+      --accent: #2b3a8f; --max: 760px;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    main { max-width: 680px; margin: 0 auto; padding: 32px 16px 48px; }
-    h1 { font-size: 1.6rem; margin: 0 0 4px; }
-    h2 { font-size: 1.1rem; margin: 28px 0 8px; }
-    .sub { color: var(--muted); margin: 0 0 24px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin: 12px 0; }
-    ol, ul { padding-left: 1.3em; margin: 6px 0; }
-    li { margin: 4px 0; }
-    a { color: var(--accent); }
-    .mail { font-weight: 600; font-size: 1.05rem; }
-    hr { border: 0; border-top: 1px solid var(--line); margin: 36px 0; }
-    small { color: var(--muted); }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: #ffffff; color: var(--text);
+      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    header { border-bottom: 1px solid var(--line); }
+    .bar {
+      max-width: var(--max); margin: 0 auto; padding: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { font-weight: 700; letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
+    .bar nav a { color: var(--muted); text-decoration: none; font-size: .92rem; margin-left: 16px; }
+    .bar nav a:hover { color: var(--accent); }
+    main { max-width: var(--max); margin: 0 auto; padding: 40px 16px 64px; }
+    h1 { font-size: 2rem; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 8px; }
+    h2 {
+      font-size: 1.2rem; letter-spacing: -0.01em; margin: 40px 0 12px; padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    p { margin: 10px 0; }
+    .meta { color: var(--muted); font-size: .95rem; margin: 0 0 28px; }
+    .summary { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; }
+    .summary p { margin: 0; }
+    ol, ul { padding-left: 1.25em; margin: 8px 0; }
+    li { margin: 5px 0; }
+    a { color: var(--accent); text-underline-offset: 2px; }
+    .mail { font-weight: 600; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    footer div { max-width: var(--max); margin: 0 auto; padding: 20px 16px 32px; }
+    @media (max-width: 560px) {
+      h1 { font-size: 1.6rem; }
+      .bar nav a { margin-left: 12px; }
+    }
   </style>
 </head>
 <body>
+<header>
+  <div class="bar">
+    <a class="brand" href="./">DopaBreak</a>
+    <nav><a href="confidentialite.html">Confidentialité</a><a href="#en" lang="en">English</a></nav>
+  </div>
+</header>
+
 <main>
   <h1>Supprimer ton compte DopaBreak</h1>
-  <p class="sub">DopaBreak, application Android de bien-être numérique, éditée par Paul Lerouge.</p>
+  <p class="meta">DopaBreak, application Android de bien-être numérique, éditée par Paul Lerouge · Dernière mise à
+    jour : 29 novembre 2026</p>
+
+  <div class="summary">
+    <p><strong>En bref.</strong> Depuis l'application, la suppression est immédiate. Sans l'application, écris-nous :
+      c'est fait sous 30 jours au plus tard.</p>
+  </div>
 
   <h2>Depuis l'application (le plus rapide)</h2>
-  <div class="card">
-    <ol>
-      <li>Ouvre DopaBreak, onglet <strong>réglages</strong>.</li>
-      <li>Touche ton nom en haut de la page (page <strong>compte</strong>).</li>
-      <li>Touche <strong>supprimer mon compte</strong>, puis confirme.</li>
-    </ol>
-    La suppression est immédiate.
-  </div>
+  <ol>
+    <li>Ouvre DopaBreak, onglet <strong>réglages</strong>.</li>
+    <li>Touche ton nom en haut de la page (page <strong>compte</strong>).</li>
+    <li>Touche <strong>supprimer mon compte</strong>, puis confirme.</li>
+  </ol>
+  <p>La suppression est immédiate.</p>
 
   <h2>Sans l'application</h2>
-  <div class="card">
-    Écris à <a class="mail" href="mailto:dopabreak.support@gmail.com?subject=Suppression%20de%20mon%20compte%20DopaBreak">dopabreak.support@gmail.com</a>
-    avec pour objet « Suppression de mon compte », depuis l'adresse Google utilisée pour te connecter
-    (ou en l'indiquant dans le message). Le compte et ses données sont supprimés sous 30 jours au plus tard,
-    et tu reçois une confirmation par e-mail.
-  </div>
+  <p>Écris à <a class="mail" href="mailto:dopabreak.support@gmail.com?subject=Suppression%20de%20mon%20compte%20DopaBreak">dopabreak.support@gmail.com</a>
+    avec pour objet « Suppression de mon compte », depuis l'adresse Google utilisée pour te connecter (ou en
+    l'indiquant dans le message). Le compte et ses données sont supprimés sous 30 jours au plus tard, et tu reçois une
+    confirmation par e-mail.</p>
 
   <h2>Ce qui est supprimé</h2>
-  <div class="card">
-    <ul>
-      <li>ton compte (identifiant, adresse e-mail, prénom) ;</li>
-      <li>ton profil, ta série de jours et ton record ;</li>
-      <li>tous les résumés quotidiens enregistrés sur nos serveurs (score et temps total de chaque journée) ;</li>
-      <li>la sauvegarde de tes réglages (règles de blocage, notes d'apps, apps de ton score).</li>
-    </ul>
-  </div>
+  <ul>
+    <li>ton compte (identifiant, adresse e-mail, prénom) ;</li>
+    <li>ton profil, ta série de jours et ton record ;</li>
+    <li>tous les résumés quotidiens enregistrés sur nos serveurs (score et temps total de chaque journée) ;</li>
+    <li>la sauvegarde de tes réglages (règles de blocage, notes d'apps, apps de ton score).</li>
+  </ul>
 
   <h2>Ce qui est conservé</h2>
-  <div class="card">
-    <ul>
-      <li><strong>Les retours que tu as envoyés</strong> (« donner mon avis ») : gardés pour améliorer l'app,
-        mais le lien avec ton compte est supprimé, ils deviennent anonymes.</li>
-      <li><strong>Les notes d'apps partagées</strong>, si tu avais accepté de les partager : elles n'ont jamais été
-        liées à ton compte (seulement à un numéro tiré au hasard sur ton téléphone), on ne peut donc pas les retrouver.</li>
-    </ul>
-    Aucune autre donnée n'est conservée. Le temps passé sur chaque application n'a jamais quitté ton téléphone :
-    désinstaller DopaBreak, ou utiliser « tout effacer » dans <em>réglages → gérer mes données</em>, le supprime.
-  </div>
+  <ul>
+    <li><strong>Les retours que tu as envoyés</strong> (« donner mon avis ») : gardés pour améliorer l'app, mais le lien
+      avec ton compte est supprimé, ils deviennent anonymes.</li>
+    <li><strong>Les notes d'apps partagées</strong>, si tu avais accepté de les partager : elles n'ont jamais été liées
+      à ton compte (seulement à un numéro tiré au hasard sur ton téléphone), on ne peut donc pas les retrouver.</li>
+  </ul>
+  <p>Aucune autre donnée n'est conservée. Le temps passé sur chaque application, le temps de scroll et le nombre de
+    vidéos n'ont jamais quitté ton téléphone : désinstaller DopaBreak, ou utiliser « tout effacer » dans
+    <em>réglages → gérer mes données</em>, les supprime.</p>
 
-  <hr>
-
-  <h2 lang="en">Delete your DopaBreak account (English)</h2>
-  <div class="card" lang="en">
-    <p><strong>In the app:</strong> Settings → tap your name (Account) → <em>delete my account</em> → confirm. Deletion is immediate.</p>
-    <p><strong>Without the app:</strong> email <a href="mailto:dopabreak.support@gmail.com?subject=DopaBreak%20account%20deletion">dopabreak.support@gmail.com</a>
-      from the Google address you signed in with. Your account and its data are deleted within 30 days, and you get a confirmation email.</p>
-    <p><strong>Deleted:</strong> your account (ID, email, first name), your profile, streak and record, all daily summaries stored on our servers, and the backup of your settings (blocking rules, app scores).</p>
-    <p><strong>Kept:</strong> feedback you sent, made anonymous; app scores you chose to share were never linked to your account.
-      Per-app screen time never leaves your phone.</p>
-  </div>
-
-  <p><small>Dernière mise à jour : 11 novembre 2026 · <a href="confidentialite.html">Politique de confidentialité</a></small></p>
+  <section id="en" lang="en">
+    <h2>Delete your DopaBreak account (English)</h2>
+    <p><strong>In the app:</strong> Settings → tap your name (Account) → <em>delete my account</em> → confirm. Deletion
+      is immediate.</p>
+    <p><strong>Without the app:</strong> email
+      <a href="mailto:dopabreak.support@gmail.com?subject=DopaBreak%20account%20deletion">dopabreak.support@gmail.com</a>
+      from the Google address you signed in with. Your account and its data are deleted within 30 days, and you get a
+      confirmation email.</p>
+    <p><strong>Deleted:</strong> your account (ID, email, first name), your profile, streak and record, all daily
+      summaries stored on our servers, and the backup of your settings (blocking rules, app scores).</p>
+    <p><strong>Kept:</strong> feedback you sent, made anonymous; app scores you chose to share were never linked to your
+      account. Per-app screen time, scroll time and video counts never leave your phone.</p>
+  </section>
 </main>
+
+<footer>
+  <div>DopaBreak · Paul Lerouge · <a href="mailto:dopabreak.support@gmail.com">dopabreak.support@gmail.com</a> · <a href="mentions-legales.html">Mentions légales</a></div>
+</footer>
 </body>
 </html>
