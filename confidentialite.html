@@ -158,10 +158,12 @@
   <table>
     <tr><th>Données</th><td>Quelques événements : l'app est installée, mise à jour ou ouverte, une étape de l'accueil est
       affichée ou terminée, le temps passé sur cette étape et les boutons touchés pendant l'accueil (par exemple
-      « continuer », « retour » ou « passer », jamais ce que tu écris, coches ou notes), une connexion (Google ou e-mail), l'obtention du ticket OG, une demande d'avis Google Play, la
+      « continuer », « retour » ou « passer », jamais ce que tu écris ou notes), une connexion (Google ou e-mail), l'obtention du ticket OG, une demande d'avis Google Play, la
       suppression du compte. Avec eux : la version de l'app, le modèle du téléphone, la version d'Android, la langue, le
       fuseau horaire, la taille de l'écran et un identifiant tiré au hasard. Si tu es connecté, ces événements sont reliés
-      à l'identifiant de ton compte, jamais à ton e-mail. Ni tes applications, ni ton temps d'écran, ni ton score. Nous
+      à l'identifiant de ton compte, jamais à ton e-mail. Ni tes applications, ni ton temps d'écran, ni ton score.
+      Les objectifs que tu choisis dans l'accueil (par exemple « mieux dormir ») sont envoyés à part, chez Supabase, sans
+      ton compte ni aucun identifiant : ils servent à afficher « comme 64 % des gens ». Nous
       ne cherchons pas ta position à partir de ton adresse IP.</td></tr>
     <tr><th>Pourquoi</th><td>Comprendre où l'app pose problème, par exemple à quelle étape on abandonne l'accueil, et
       l'améliorer.</td></tr>
@@ -169,7 +171,7 @@
       peux changer d'avis à tout moment dans <em>réglages → statistiques d'usage</em> ; plus rien n'est alors
       envoyé.</td></tr>
     <tr><th>Durée</th><td>1 an. Supprimer ton compte n'efface pas automatiquement ces statistiques : écris-nous et nous
-      les supprimons.</td></tr>
+      les supprimons. Les objectifs sont anonymes : nous les gardons sans limite de durée et ne pouvons pas retrouver les tiens.</td></tr>
   </table>
 
   <h3>3.6 Tes retours (« donner mon avis »)</h3>
@@ -281,10 +283,12 @@
       <li><strong>Usage statistics about SharpUse</strong> (only with your consent, asked at first launch and revocable in
         settings → usage statistics; nothing is sent before you answer): app installed, updated or opened, onboarding
         steps viewed or completed, the time spent on each step and the buttons tapped during onboarding (for example
-        “continue”, “back” or “skip”, never what you type, select or rate), sign-in (Google or email), OG ticket claimed, Google Play review prompt, account
+        “continue”, “back” or “skip”, never what you type or rate), sign-in (Google or email), OG ticket claimed, Google Play review prompt, account
         deletion; with the app version, phone model, Android version, language, time zone, screen size and a random
         identifier. If you are signed in, they are linked to your account ID, never to your email. Never your apps,
-        screen time or score, and we do not derive your location from your IP address. To see where the app causes
+        screen time or score. The goals you pick during onboarding (for example “sleep better”) are sent separately to
+        Supabase, with no account or identifier, to show “same as 64% of people”; being anonymous, they are kept with no
+        time limit and we cannot find yours. We do not derive your location from your IP address. To see where the app causes
         problems and improve it. Kept for 1 year. Deleting your account does not automatically erase them: email us and
         we will.</li>
       <li><strong>Feedback</strong> you send: your text and choices, app version, phone model, Android version,
